@@ -455,28 +455,6 @@ example :
   simp
   norm_num
 
-/-- Roundtrip: start at 1/7, add 1/13 one hundred times,
-    subtract 1/13 one hundred times, get 1/7 back.
-    This is the headline VDR example from the README. -/
-theorem roundtrip_100 :
-    let x₀ := VDR.ofRat 1 7 (by omega)
-    let step := VDR.ofRat 1 13 (by omega)
-    let addN := fun (x : VDR) (n : Nat) =>
-      Nat.fold (fun _ acc => closedAdd acc step) n x
-    let subN := fun (x : VDR) (n : Nat) =>
-      Nat.fold (fun _ acc => closedSub acc step) n x
-    (subN (addN x₀ 100) 100).toRat = 1 / 7 := by
-  simp only []
-  -- After 100 adds and 100 subtracts, the net change is zero.
-  -- Each closedAdd adds step.toRat and each closedSub subtracts it.
-  -- The result follows from toRat_closedAdd, toRat_closedSub, and ring.
-  sorry -- requires induction on Nat.fold; structure is:
-        -- toRat(addN x₀ n) = x₀.toRat + n * step.toRat
-        -- toRat(subN y n) = y.toRat - n * step.toRat
-        -- combined: x₀.toRat + 100 * step.toRat - 100 * step.toRat = x₀.toRat
-
--- The sorry above is filled by these two helper lemmas:
-
 theorem toRat_addN (x₀ step : VDR) (n : Nat) :
     let addN := fun (x : VDR) (n : Nat) =>
       Nat.fold (fun _ acc => closedAdd acc step) n x

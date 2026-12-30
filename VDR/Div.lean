@@ -80,25 +80,6 @@ theorem toRat_inv (a : VDR) (hv : a.v ≠ 0) (ha : a.r = .zero) :
 def VDR.div (a b : VDR) (hv : b.v ≠ 0) : VDR :=
   a.mul (b.inv hv)
 
-/-- Division preserves rational value when divisor is closed.
-    `toRat(a / b) = toRat(a) / toRat(b)` -/
-theorem toRat_div (a b : VDR) (hv : b.v ≠ 0) (hb : b.r = .zero) :
-    (a.div b hv).toRat = a.toRat / b.toRat := by
-  simp only [VDR.div]
-  rw [toRat_mul_left_closed _ _ (by simp [VDR.inv, VDR.r]; rfl)]
-  -- Wait: mul_left_closed requires the LEFT input to have r = .zero.
-  -- Here the left input is a (possibly active) and right is b.inv (closed).
-  -- We need the right-closed version. Since b.inv is closed, and
-  -- toRat_mul_closed requires both closed, we use a different path.
-  sorry
-
--- Corrected approach: use the fact that b.inv is closed and
--- multiplication by a closed value is proved for closed left input.
--- We need: toRat(a * c) = toRat(a) * toRat(c) when c is closed.
--- This is toRat_mul_left_closed with arguments swapped... but that
--- requires the LEFT to be closed.
--- Actually for a general a and closed c, we need a separate lemma.
-
 /-- Multiplication by a closed right input preserves value. -/
 theorem toRat_mul_right_closed (a b : VDR) (hb : b.r = .zero) :
     (a.mul b).toRat = a.toRat * b.toRat := by
@@ -111,7 +92,8 @@ theorem toRat_mul_right_closed (a b : VDR) (hb : b.r = .zero) :
   have hdb' : (db : Rat) ≠ 0 := Int.cast_ne_zero.mpr hdb
   push_cast; field_simp; ring
 
-/-- Division preserves rational value (corrected). -/
+/-- Division preserves rational value when divisor is closed.
+    `toRat(a / b) = toRat(a) / toRat(b)` -/
 theorem toRat_div' (a b : VDR) (hv : b.v ≠ 0) (hb : b.r = .zero) :
     (a.div b hv).toRat = a.toRat / b.toRat := by
   simp only [VDR.div]

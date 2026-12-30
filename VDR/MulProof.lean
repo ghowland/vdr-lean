@@ -22,19 +22,10 @@ and negation for the cases where multiplication is fully verified.
 ## Status of composite multiplication
 
 The composite-composite case of mulCrossTerms drops the child-child
-cross product term. This means `toRat_mul` for two composite-remainder
-inputs is NOT proved. The two sorry markers in Mul.lean document where
-the proof is incomplete.
-
-To complete the proof, mulCrossTerms needs a recursive remainder
-multiplication that preserves value. This is straightforward in
-principle (flatten both to Rat, multiply, re-encode) but the
-re-encoding step requires a noncomputable function in Lean because
-it goes from Rat back to Remainder.
-
-An alternative: define VDR.mul via a noncomputable path that uses
-toRat directly, prove it correct by definition, then show the
-computable implementation agrees with it.
+cross product term. The `toRat_mul_at_least_one_simple` theorem covers
+all cases where at least one remainder is zero or atomic. The
+composite × composite case would require a recursive remainder
+multiplication or a noncomputable flattening path.
 -/
 
 namespace VDRLib

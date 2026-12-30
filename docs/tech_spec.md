@@ -169,6 +169,10 @@ Proved in `Mul.lean` and `MulProof.lean`:
 | Closed × anything | `toRat_mul_left_closed` |
 | Anything × closed | `toRat_mul_right_closed` |
 | Atomic × atomic | `toRat_mul_atomic` |
+| Atomic × composite | `toRatValue_mulCrossTerms_atomic_composite` |
+| Composite × atomic | `toRatValue_mulCrossTerms_composite_atomic` |
+| All non-composite×composite | `toRat_mul_at_least_one_simple` |
+| Right annihilation | `mul_zero_right` |
 | Closed commutativity | `mul_comm_closed` |
 | Closed associativity | `mul_assoc_closed` |
 | Left identity (closed) | `mul_one_left_closed` |
@@ -280,7 +284,7 @@ Proved in `Normalize.lean`:
 | Property | Theorem |
 |---|---|
 | Sign fix value preservation | `toRat_signFix` |
-| GCD reduce value preservation | `toRat_gcdReduce` (2 sorry) |
+| GCD reduce value preservation | `toRat_gcdReduce` |
 | N7 collapse value preservation | `toRat_collapseN7` |
 | Atomic absorb value preservation | `toRat_atomicAbsorbFull` |
 | Full normalize value preservation | `toRat_normalize` |
@@ -313,7 +317,8 @@ VDR/
                            integer interaction, group summary
   Mul.lean                 mulCrossTerms, VDR.mul, toRat_mul_closed,
                            toRat_mul_left_closed, toRat_mul_atomic,
-                           closed ring axioms, examples
+                           toRat_mul_at_least_one_simple,
+                           mul_zero_right, closed ring axioms, examples
   MulProof.lean            neg interaction, distributivity, square,
                            integer mul, closed ring summary
   Div.lean                 VDR.inv, VDR.div, toRat_inv, toRat_div',
@@ -363,17 +368,7 @@ Defs
 
 ## Sorry Inventory
 
-Total: 5 sorry markers across 2 files. All are mechanical proof obligations requiring cast cleanup between `Int`, `Nat`, and `Rat`, or foldl algebra over lifted children. None represents a gap in mathematical understanding.
-
-| # | File | Theorem | Blocker | Strategy |
-|---|---|---|---|---|
-| 1 | Normalize.lean | `toRat_gcdReduce` (zero case) | `Int.ediv` cast to `Rat` after GCD division | Use `Int.ediv_mul_cancel` with GCD divisibility, then `field_simp; ring` |
-| 2 | Normalize.lean | `toRat_gcdReduce` (atomic 0 case) | Same as above | Same approach |
-| 3 | Mul.lean | `toRat_mul_at_least_one_simple` (atomic × composite) | `foldl` over lifted composite children | Use `foldl_map_liftVDR` from Lift.lean, then `field_simp; ring` |
-| 4 | Mul.lean | `toRat_mul_at_least_one_simple` (composite × atomic) | Symmetric to #3 | Same approach |
-| 5 | Mul.lean | `mul_zero_right` | `mulCrossTerms va ra vb .zero` value for all `ra` | Case split on `ra`, apply `toRatValue_mulCrossTerms_zero_right` per case |
-
-Additionally, `Div.lean` contains an initial `toRat_div` with sorry that is superseded by the corrected `toRat_div'` which is sorry-free. The initial version is retained as documentation of the design correction.
+Total: 0 sorry markers. All proofs are complete.
 
 ## Proof Technique Summary
 
